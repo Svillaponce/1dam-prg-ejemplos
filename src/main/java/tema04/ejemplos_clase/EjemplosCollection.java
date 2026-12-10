@@ -1,4 +1,4 @@
-package tema04;
+package tema04.ejemplos_clase;
 
 import java.util.*;
 
@@ -87,6 +87,8 @@ public class EjemplosCollection {
 
         // El orden natural de Integer sitúa el número menor en la cabeza.
         System.out.println("Cabeza FIFO: " + fifo.peek() + ", cabeza por prioridad: " + porPrioridad.peek());
+        System.out.println("Recorrido de Queue (sin orden garantizado): " + fifo);
+        fifo.poll();
         System.out.println("Recorrido de PriorityQueue (sin orden garantizado): " + porPrioridad);
         System.out.println("Extracción FIFO: " + extraerEnOrden(fifo));
         System.out.println("Extracción por prioridad: " + extraerEnOrden(porPrioridad));
@@ -169,6 +171,7 @@ public class EjemplosCollection {
         System.out.println("Filtradas: " + notas + ", mismo resultado con removeIf: " + notas.equals(conRemoveIf));
 
         ListIterator<Integer> cursor = notas.listIterator();
+        System.out.println("CURSOR: " + cursor);
         while (cursor.hasNext()) {
             if (cursor.next() > 10) {
                 cursor.set(10);
