@@ -41,6 +41,7 @@ public class HospitalClase {
         Set<Paciente> registro = new HashSet<>();
 
         //2. Bloque 1
+        //Mientras hay datos de prueba, añade los datos definitivos al registro unico SET
         while (!pacientesDePrueba.isEmpty()) {
             Paciente pacienteActual = pacientesDePrueba.removeFirst();
             if (registro.add(pacienteActual)) {
@@ -50,11 +51,13 @@ public class HospitalClase {
             }
         }
 
+        // Por cada paciente del registro voy al diccionario y creo una lista NUEVA de visitas que sera el historial
         for (Paciente paciente : registro) {
             String id = paciente.getId();
             historialPacientes.put(id, new ArrayList<>());
         }
 
+        // Por cada visita que ha venido al hospital a ser atendido, añado a SU historial una visita PROVISIONAL
         for (VisitaPaciente visitaPaciente : visitas) {
             //String id = visitaPaciente.getId();
             historialPacientes.get(visitaPaciente.getId()).add(visitaPaciente);
